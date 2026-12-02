@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#72d8f4">
+<title>دنیای شگفت‌انگیز رادمهر و طلا</title>
+<style>
+:root{--ink:#25415b;--blue:#36b9ed;--yellow:#ffd34e;--pink:#ff78a8;--green:#73cf78;--purple:#9b79ed}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;font-family:Tahoma,"Arial",sans-serif;background:#b9edff;color:var(--ink);overflow:hidden;touch-action:manipulation}
+body{background:linear-gradient(180deg,#8fe1ff 0%,#d9f7ff 58%,#a7e99d 100%)}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+#app{height:100dvh;overflow:auto;position:relative;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px}
+.pill{background:#fff;border:3px solid #fff;box-shadow:0 4px 0 #b7d9e8;border-radius:22px;padding:8px 14px;font-weight:bold}
+.brand{font-size:clamp(18px,3vw,30px);font-weight:900;color:#126aab;text-shadow:0 2px #fff}
+.star{color:#e8a900}
+.screen{display:none;flex:1;min-height:0}
+.screen.active{display:flex;flex-direction:column}
+.home{gap:10px}
+.hero{border:5px solid white;border-radius:26px;overflow:hidden;box-shadow:0 7px 0 #9acbd9;background:#fff;position:relative}
+.hero img{width:100%;height:clamp(150px,34vh,300px);object-fit:cover;object-position:center 42%;display:block}
+.hero-label{position:absolute;bottom:8px;right:10px;left:10px;text-align:center;background:#fffdf0eF;border-radius:18px;padding:8px;font-weight:900;color:#126aab;font-size:clamp(16px,2.7vw,25px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:900px;width:100%;margin:0 auto}
+.tile{min-height:clamp(74px,13vh,112px);border-radius:22px;color:#fff;font-size:clamp(16px,2.7vw,23px);font-weight:900;text-shadow:0 2px 2px #0003;box-shadow:0 6px 0 #0002;border:3px solid #ffffffa8;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tile span{font-size:clamp(27px,5vh,42px)}
+.t1{background:#9872ed}.t2{background:#70c94f}.t3{background:#ffad35}.t4{background:#25b9ed}.t5{background:#f06b9e}.t6{background:#20bfa9}
+.footer{text-align:center;font-weight:bold;color:#28749c;padding:8px}
+.game{align-items:center;justify-content:flex-start;gap:12px;padding:8px 2px}
+.gamehead{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back{background:#fff;border-radius:18px;padding:10px 16px;font-weight:bold;box-shadow:0 4px #b7d9e8}
+h1{font-size:clamp(21px,4vw,34px);margin:5px 0;text-align:center;color:#126aab}
+.prompt{font-size:clamp(20px,4vw,32px);font-weight:900;text-align:center;margin:4px 0}
+.playarea{width:min(900px,100%);flex:1;min-height:100px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,30px);flex-wrap:wrap}
+.choice{background:#fff;border:4px solid #fff;border-radius:24px;min-width:clamp(90px,18vw,150px);min-height:clamp(90px,19vh,150px);box-shadow:0 7px 0 #b7d9e8;font-size:clamp(42px,9vw,76px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;color:#345}
+.choice small{font-size:clamp(12px,2vw,17px);font-weight:bold}
+.choice:active,.tile:active{transform:translateY(3px);box-shadow:0 3px 0 #0002}
+.message{background:#fff8d9;border:3px solid #fff;border-radius:22px;padding:12px 18px;font-size:clamp(17px,3vw,23px);font-weight:900;text-align:center;min-height:50px;width:min(700px,100%)}
+.next{background:#ffb92e;color:#593c00;border-radius:20px;padding:13px 28px;font-size:20px;font-weight:900;box-shadow:0 5px #d68a19}
+.hidden{display:none!important}
+.progress{background:#ffffffa8;border-radius:20px;padding:6px 12px;font-weight:bold}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hero img{height:25vh}.tile{min-height:80px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <div class="pill star">⭐ ستاره‌ها: <b id="stars">۰</b></div>
+    <div class="brand">دنیای رادمهر و طلا 🌈</div>
+    <button class="pill" id="soundBtn" aria-label="صدا">🔊</button>
+  </div>
+
+  <section id="home" class="screen active home">
+    <div class="hero">
+      <img src="radmehr_tala_cover.png" alt="رادمهر و طلا">
+      <div class="hero-label">بازی کنیم، یاد بگیریم و رشد کنیم! 💛</div>
+    </div>
+    <div class="grid">
+      <button class="tile t1" data-game="colors"><span>🎨</span>دنیای رنگ‌ها</button>
+      <button class="tile t2" data-game="animals"><span>🐾</span>دنیای حیوانات</button>
+      <button class="tile t3" data-game="shapes"><span>🔺</span>دنیای شکل‌ها</button>
+      <button class="tile t4" data-game="numbers"><span>🔢</span>دنیای اعداد</button>
+      <button class="tile t5" data-game="memory"><span>🧠</span>دنیای حافظه</button>
+      <button class="tile t6" data-game="tala"><span>🐤</span>دنیای طلا</button>
+    </div>
+    <div class="footer">هر بار بازی، یک کشف تازه! 🌟</div>
+  </section>
+
+  <section id="game" class="screen game">
+    <div class="gamehead">
+      <button class="back" id="backBtn">⬅ برگشت</button>
+      <div class="progress" id="progress">مرحله ۱</div>
+    </div>
+    <h1 id="gameTitle">آفرین قهرمان!</h1>
+    <div class="prompt" id="prompt">پیدا کن...</div>
+    <div class="playarea" id="playarea"></div>
+    <div class="message" id="message">طلا منتظر کمک توئه!</div>
+    <button class="next hidden" id="nextBtn">مرحله بعدی ⭐</button>
+  </section>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let stars=Number(localStorage.getItem('rt_stars')||0),sound=true,current='colors',round=0,done=false,memFirst=null,memLock=false;
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+$('stars').textContent=fa(stars);
+function speak(t){if(!sound)return;try{if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';u.rate=.88;speechSynthesis.speak(u)}}catch(e){}}
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊':'🔇';if(sound)speak('سلام رادمهر جان!')};
+const games={
+colors:{title:'دنیای رنگ‌ها',items:[
+{q:'طلا دنبال رنگ قرمز می‌گرده. کدوم قرمزه؟',a:'red',opts:[['🔵','آبی','blue'],['🔴','قرمز','red'],['🟡','زرد','yellow']]},
+{q:'کدوم رنگ مثل خورشیده؟',a:'yellow',opts:[['🟢','سبز','green'],['🟡','زرد','yellow'],['🔵','آبی','blue']]},
+{q:'کدوم رنگ مثل آسمونه؟',a:'blue',opts:[['🔴','قرمز','red'],['🟣','بنفش','purple'],['🔵','آبی','blue']] }]},
+animals:{title:'دنیای حیوانات',items:[
+{q:'کدوم حیوان می‌گه میو میو؟',a:'cat',opts:[['🐶','سگ','dog'],['🐱','گربه','cat'],['🐮','گاو','cow']]},
+{q:'کدوم حیوان پرواز می‌کنه؟',a:'bird',opts:[['🐟','ماهی','fish'],['🐢','لاک‌پشت','turtle'],['🐦','پرنده','bird']]},
+{q:'کدوم حیوان می‌گه هاپ هاپ؟',a:'dog',opts:[['🐰','خرگوش','rabbit'],['🐶','سگ','dog'],['🐱','گربه','cat']]}]},
+shapes:{title:'دنیای شکل‌ها',items:[
+{q:'کدوم یکی دایره است؟',a:'circle',opts:[['🟦','مربع','square'],['⚪','دایره','circle'],['🔺','مثلث','triangle']]},
+{q:'کدوم یکی سه گوشه داره؟',a:'triangle',opts:[['🔺','مثلث','triangle'],['🟠','دایره','circle'],['🟩','مربع','square']]},
+{q:'کدوم یکی چهار ضلع داره؟',a:'square',opts:[['⚪','دایره','circle'],['🔺','مثلث','triangle'],['🟦','مربع','square']]}]},
+numbers:{title:'دنیای اعداد',items:[
+{q:'یک سیب را پیدا کن!',a:'1',opts:[['🍎','۱','1'],['🍎🍎','۲','2'],['🍎🍎🍎','۳','3']]},
+{q:'دو تا ستاره کدام است؟',a:'2',opts:[['⭐','۱','1'],['⭐⭐','۲','2'],['⭐⭐⭐','۳','3']]},
+{q:'سه تا توپ کدام است؟',a:'3',opts:[['⚽','۱','1'],['⚽⚽','۲','2'],['⚽⚽⚽','۳','3']]}]},
+tala:{title:'دنیای طلا',items:[
+{q:'طلا برای نوشیدن به چی نیاز داره؟',a:'water',opts:[['🥛','شیر','milk'],['💧','آب تازه','water'],['🧃','آبمیوه','juice']]},
+{q:'کدوم خوراکی برای طلا مناسبه؟',a:'seed',opts:[['🍬','آبنبات','candy'],['🌻','دانه مخصوص پرنده','seed'],['🍟','سیب‌زمینی سرخ‌کرده','fries']]},
+{q:'برای مهربونی با طلا چه کار کنیم؟',a:'gentle',opts:[['🤲','آروم و با ملایمت','gentle'],['📢','داد بزنیم','shout'],['🏃','دنبالش بدویم','chase']]}]},
+memory:{title:'دنیای حافظه',items:[
+{q:'به تصویر نگاه کن؛ کدوم یکی مثل اینه؟ 🐱',a:'cat',opts:[['🐶','سگ','dog'],['🐱','گربه','cat'],['🐰','خرگوش','rabbit']]},
+{q:'یادت بمونه؛ کدوم یکی مثل ستاره است؟ ⭐',a:'star',opts:[['🌙','ماه','moon'],['⭐','ستاره','star'],['☀️','خورشید','sun']]},
+{q:'کدوم تصویر با توپ یکیه؟ ⚽',a:'ball',opts:[['🚗','ماشین','car'],['⚽','توپ','ball'],['🧸','خرس','bear']]}]}
+};
+function showHome(){$('game').classList.remove('active');$('home').classList.add('active')}
+function start(g){current=g;round=0;done=false;$('home').classList.remove('active');$('game').classList.add('active');render()}
+function render(){
+ const data=games[current].items[round];$('gameTitle').textContent=games[current].title;$('prompt').textContent=data.q;
+ $('progress').textContent='مرحله '+fa(round+1)+' از '+fa(games[current].items.length);
+ $('message').textContent='با دقت نگاه کن رادمهر جان!';$('nextBtn').classList.add('hidden');$('playarea').innerHTML='';done=false;
+ data.opts.forEach(o=>{let b=document.createElement('button');b.className='choice';b.innerHTML='<span>'+o[0]+'</span><small>'+o[1]+'</small>';b.onclick=()=>answer(o[2],data.a,b);$('playarea').appendChild(b)});
+ speak(data.q);
+}
+function answer(value,correct,button){
+ if(done)return;
+ if(value===correct){done=true;stars++;localStorage.setItem('rt_stars',stars);$('stars').textContent=fa(stars);$('message').textContent='آفرین رادمهر! تو فوق‌العاده‌ای! ⭐';speak('آفرین رادمهر! عالی بود!');$('nextBtn').classList.remove('hidden');}
+ else{$('message').textContent='اشکالی نداره عزیزم؛ یک بار دیگه امتحان کن 😊';speak('دوباره امتحان کن عزیزم');}
+}
+$('nextBtn').onclick=()=>{if(round<games[current].items.length-1){round++;render()}else{$('prompt').textContent='تو یک قهرمان یادگیری هستی!';$('playarea').innerHTML='<div style="font-size:85px">🏆🎉🐤</div>';$('message').textContent='طلا به تو افتخار می‌کنه!';$('nextBtn').textContent='بازگشت به خانه';$('nextBtn').onclick=()=>{ $('nextBtn').textContent='مرحله بعدی ⭐';$('nextBtn').onclick=null;showHome();};speak('تبریک رادمهر جان!') }};
+$('backBtn').onclick=showHome;
+document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>start(b.dataset.game));
+})();
+</script>
+</body></html>
